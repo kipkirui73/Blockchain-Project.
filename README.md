@@ -59,3 +59,11 @@ The project specification says `registerBatch(bytes32 root, uint256 totalAmount)
 - Show that the valid proof passes local verification.
 - Change Buyer B's amount or tamper with the proof and show rejection.
 - Pass the root and proof to Member 1 for the on-chain claim demonstration.
+
+## Member 3: Ethereum state verification
+
+The `member3/verify-ethereum.mjs` script retrieves the latest block state root, requests an account proof with `eth_getProof`, verifies the proof with the Ethereum Merkle Patricia Trie, decodes the account record, and demonstrates rejection after proof tampering.
+
+See `member3/README.md` for setup and run instructions. Run it from the repository root with `ETHEREUM_RPC_URL` and `ACCOUNT_ADDRESS` set, then execute `npm run verify:ethereum`.
+
+This proves Ethereum account state. CarbonLedger buyer allocations use the separate allocation Merkle proof handled by Member 2 and the Solidity contract.
