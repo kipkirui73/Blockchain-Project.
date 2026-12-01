@@ -1,0 +1,52 @@
+{
+  "batchId": "1",
+  "totalCredits": "500",
+  "allocations": [
+    {
+      "buyer": "0x1111111111111111111111111111111111111111",
+      "amount": "100",
+      "leaf": "0xbd09aa51eb949f34668dd87ed0c799b8eef7ae3ef708ae0f5869ec11e917d0a9",
+      "proof": [
+        "0xba171eb5f974d8cca5c05abc79e8c2fcbce8e442c11234f2bca43a4ec05e51cb",
+        "0xe83dbf4c0440e4e61fb85bf7c9fa8d78ee35dccf5cabb8dd1edb00f83d08e701"
+      ],
+      "locallyVerified": true
+    },
+    {
+      "buyer": "0x2222222222222222222222222222222222222222",
+      "amount": "150",
+      "leaf": "0xba171eb5f974d8cca5c05abc79e8c2fcbce8e442c11234f2bca43a4ec05e51cb",
+      "proof": [
+        "0xbd09aa51eb949f34668dd87ed0c799b8eef7ae3ef708ae0f5869ec11e917d0a9",
+        "0xe83dbf4c0440e4e61fb85bf7c9fa8d78ee35dccf5cabb8dd1edb00f83d08e701"
+      ],
+      "locallyVerified": true
+    },
+    {
+      "buyer": "0x3333333333333333333333333333333333333333",
+      "amount": "120",
+      "leaf": "0x49da8c96bcc015aa40c6d8865ddc980bc1f2efe7bb9d3ec6f359114399b86bbd",
+      "proof": [
+        "0xb511212d1cac374b2e8b57d37e8e47fd3bfd411f9b84436c594a60a3704dbbe5",
+        "0x0f28bbdffbdd8a1232bc00e5ce0cc554bf4ae0029f7f1389079746125ff77d4b"
+      ],
+      "locallyVerified": true
+    },
+    {
+      "buyer": "0x4444444444444444444444444444444444444444",
+      "amount": "130",
+      "leaf": "0xb511212d1cac374b2e8b57d37e8e47fd3bfd411f9b84436c594a60a3704dbbe5",
+      "proof": [
+        "0x49da8c96bcc015aa40c6d8865ddc980bc1f2efe7bb9d3ec6f359114399b86bbd",
+        "0x0f28bbdffbdd8a1232bc00e5ce0cc554bf4ae0029f7f1389079746125ff77d4b"
+      ],
+      "locallyVerified": true
+    }
+  ],
+  "merkleRoot": "0xccf0e56dfea327dc1988ed5694fbabe2cba5101e979fe1d220f49ae1c94f1fa4",
+  "tests": {
+    "allValidProofsPass": true,
+    "changedAmountRejected": true,
+    "tamperedProofRejected": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "carbonledger-member2-merkle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Off-chain Merkle tree and proof generation for CarbonLedger carbon-credit allocations",
+  "type": "module",
+  "scripts": { "start": "node merkle.js", "test": "node merkle.js" },
+  "dependencies": { "ethers": "^6.13.5" }
+}
