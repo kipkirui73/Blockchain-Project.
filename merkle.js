@@ -7,26 +7,26 @@ import {
   hexlify
 } from 'ethers';
 import { writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
-// IMPORTANT: Set this to the exact batchId assigned by CarbonLedger.sol.
-// The project document says registerBatch() auto-assigns the ID, so confirm
-// whether the first batch is 0 or 1 before integrating with Member 1.
+// IMPORTANT: CarbonLedger starts nextBatchId at 1. Keep this in sync with the
+// batch ID returned by registerBatch() before generating the final root/proofs.
 const BATCH_ID = 1n;
 
 // Demonstration dataset from the project scenario: total = 500 credits.
-// Replace these sample wallet addresses with the agreed project/test wallets.
-const allocations = [
-  { buyer: '0x1111111111111111111111111111111111111111', amount: 100n },
-  { buyer: '0x2222222222222222222222222222222222222222', amount: 150n },
-  { buyer: '0x3333333333333333333333333333333333333333', amount: 120n },
-  { buyer: '0x4444444444444444444444444444444444444444', amount: 130n }
+// Group integration wallet addresses; the local demo uses these same addresses.
+export const allocations = [
+  { buyer: '0x78731D3Ca6b7E34aC0F824c42a7cC18A495cabaB', amount: 100n },
+  { buyer: '0x617F2E2fD72FD9D5503197092aC168c91465E7f2', amount: 150n },
+  { buyer: '0x17F6AD8Ef982297579C203069C1DbfFE4348c372', amount: 120n },
+  { buyer: '0x5c6B0f7Bf3E7ce046039Bd8FABdfD3f9F5021678', amount: 130n }
 ];
 
 const coder = AbiCoder.defaultAbiCoder();
 
 // Must match the agreed Solidity convention:
 // leaf = keccak256(abi.encode(batchId, buyerAddress, amount))
-function hashAllocation(batchId, buyer, amount) {
+export function hashAllocation(batchId, buyer, amount) {
   const encoded = coder.encode(
     ['uint256', 'address', 'uint256'],
     [batchId, getAddress(buyer), amount]
@@ -36,14 +36,14 @@ function hashAllocation(batchId, buyer, amount) {
 
 // Must match the contract convention:
 // parent = keccak256(abi.encodePacked(smallerHash, largerHash))
-function hashPair(hashA, hashB) {
+export function hashPair(hashA, hashB) {
   const [smaller, larger] = hashA.toLowerCase() < hashB.toLowerCase()
     ? [hashA, hashB]
     : [hashB, hashA];
   return keccak256(concat([getBytes(smaller), getBytes(larger)]));
 }
 
-function buildTree(leaves) {
+export function buildTree(leaves) {
   if (leaves.length === 0) throw new Error('At least one allocation is required.');
   const levels = [leaves];
   let current = leaves;
@@ -61,7 +61,7 @@ function buildTree(leaves) {
   return levels;
 }
 
-function getProof(levels, leafIndex) {
+export function getProof(levels, leafIndex) {
   const proof = [];
   let index = leafIndex;
   for (let level = 0; level < levels.length - 1; level++) {
@@ -73,7 +73,7 @@ function getProof(levels, leafIndex) {
   return proof;
 }
 
-function verifyProof(leaf, proof, expectedRoot) {
+export function verifyProof(leaf, proof, expectedRoot) {
   let computed = leaf;
   for (const sibling of proof) computed = hashPair(computed, sibling);
   return computed.toLowerCase() === expectedRoot.toLowerCase();
@@ -152,4 +152,4 @@ function run() {
   console.log('\nAll checks passed. Results saved to merkle-output.json');
 }
 
-run();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) run();

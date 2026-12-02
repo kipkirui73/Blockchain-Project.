@@ -16,7 +16,7 @@ Build the off-chain component that converts approved carbon-credit allocations i
 | D | 130 credits |
 | **Total** | **500 credits** |
 
-The wallet addresses in `merkle.js` are demonstration addresses. Replace them with the test wallet addresses agreed by the group if required.
+The wallet addresses in `merkle.js` are the four test addresses from the group integration notes. The local Hardhat demo uses the same addresses and tree, and impersonates Buyer B on its temporary chain to demonstrate the claim without a private key.
 
 ## Installation and execution
 1. Install Node.js (LTS) if it is not already installed.
@@ -50,7 +50,7 @@ The parent hashes are sorted before hashing, matching the convention specified i
 - The contract must use the same leaf encoding, batch ID, sorted-pair hashing and proof convention.
 
 ## Important integration check
-The project specification says `registerBatch(bytes32 root, uint256 totalAmount)` assigns the batch ID automatically. Confirm whether the first assigned ID is 0 or 1 with Member 1, then set `BATCH_ID` in `merkle.js` to that exact value before generating the final root and proofs. A different batch ID produces different leaves, root and proofs.
+`CarbonLedger.sol` initializes `nextBatchId` to 1, so the first registered batch has ID 1. `merkle.js` uses `BATCH_ID = 1n`; keep that aligned with the ID returned by `registerBatch`. A different batch ID produces different leaves, root and proofs.
 
 ## Expected demonstration
 - Display the four allocations and their leaf hashes.
@@ -67,3 +67,22 @@ The `member3/verify-ethereum.mjs` script retrieves the latest block state root, 
 See `member3/README.md` for setup and run instructions. Run it from the repository root with `ETHEREUM_RPC_URL` and `ACCOUNT_ADDRESS` set, then execute `npm run verify:ethereum`.
 
 This proves Ethereum account state. CarbonLedger buyer allocations use the separate allocation Merkle proof handled by Member 2 and the Solidity contract.
+
+## Local group test and end-to-end demo
+
+The Hardhat suite and demo run CarbonLedger on a temporary local simulated chain. They do not need a public RPC URL, API key, deployed contract, or real ETH.
+
+From the repository root:
+
+```powershell
+npm install
+npm test
+npm run demo
+npm run test:merkle
+```
+
+The tests cover report approval, auditor access, credit issuance, batch registration, valid Buyer B claims, changed or tampered claims, duplicate-claim rejection, credit transfer, and retirement. The demo prints the GreenFarm report-to-claim flow, the generated Merkle root and Buyer B proof, and the duplicate-claim rejection.
+
+`npm run test:merkle` runs the standalone off-chain tree and proof demonstration, including changed-amount and tampered-proof rejection.
+
+The live Ethereum state proof is a separate exercise. Set `ETHEREUM_RPC_URL` and `ACCOUNT_ADDRESS`, then run `npm run verify:ethereum`; the endpoint must support `eth_getProof`.
