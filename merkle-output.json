@@ -3,47 +3,47 @@
   "totalCredits": "500",
   "allocations": [
     {
-      "buyer": "0x1111111111111111111111111111111111111111",
+      "buyer": "0x78731D3Ca6b7E34aC0F824c42a7cC18A495cabaB",
       "amount": "100",
-      "leaf": "0xbd09aa51eb949f34668dd87ed0c799b8eef7ae3ef708ae0f5869ec11e917d0a9",
+      "leaf": "0xe3a2b6f333238db311e12dc771e58ab755fd89a626f2956efedfdc569e8551fc",
       "proof": [
-        "0xba171eb5f974d8cca5c05abc79e8c2fcbce8e442c11234f2bca43a4ec05e51cb",
-        "0xe83dbf4c0440e4e61fb85bf7c9fa8d78ee35dccf5cabb8dd1edb00f83d08e701"
+        "0x41c7e2d1ecb99664c451880f1a8857ecda0b6a69e56e20ef364ec51d0e041331",
+        "0x645e57752d168e7bd400de7a4ee5d9f99097877a81a425f6ef28c850bcabcad1"
       ],
       "locallyVerified": true
     },
     {
-      "buyer": "0x2222222222222222222222222222222222222222",
+      "buyer": "0x617F2E2fD72FD9D5503197092aC168c91465E7f2",
       "amount": "150",
-      "leaf": "0xba171eb5f974d8cca5c05abc79e8c2fcbce8e442c11234f2bca43a4ec05e51cb",
+      "leaf": "0x41c7e2d1ecb99664c451880f1a8857ecda0b6a69e56e20ef364ec51d0e041331",
       "proof": [
-        "0xbd09aa51eb949f34668dd87ed0c799b8eef7ae3ef708ae0f5869ec11e917d0a9",
-        "0xe83dbf4c0440e4e61fb85bf7c9fa8d78ee35dccf5cabb8dd1edb00f83d08e701"
+        "0xe3a2b6f333238db311e12dc771e58ab755fd89a626f2956efedfdc569e8551fc",
+        "0x645e57752d168e7bd400de7a4ee5d9f99097877a81a425f6ef28c850bcabcad1"
       ],
       "locallyVerified": true
     },
     {
-      "buyer": "0x3333333333333333333333333333333333333333",
+      "buyer": "0x17F6AD8Ef982297579C203069C1DbfFE4348c372",
       "amount": "120",
-      "leaf": "0x49da8c96bcc015aa40c6d8865ddc980bc1f2efe7bb9d3ec6f359114399b86bbd",
+      "leaf": "0xa470d56d5ba6144c80a829de1bb7a75a783a0435b2c58791b0f0575158e274f2",
       "proof": [
-        "0xb511212d1cac374b2e8b57d37e8e47fd3bfd411f9b84436c594a60a3704dbbe5",
-        "0x0f28bbdffbdd8a1232bc00e5ce0cc554bf4ae0029f7f1389079746125ff77d4b"
+        "0x520742610573f53fcf5306e7b7e1db3047dd00810a37ed7dd61cba73c696aeb8",
+        "0xe76a2b7cbb7a34dfc6fb3ca89bb7542cb48892136d4e71c57eb2f34005a2d4c6"
       ],
       "locallyVerified": true
     },
     {
-      "buyer": "0x4444444444444444444444444444444444444444",
+      "buyer": "0x5c6B0f7Bf3E7ce046039Bd8FABdfD3f9F5021678",
       "amount": "130",
-      "leaf": "0xb511212d1cac374b2e8b57d37e8e47fd3bfd411f9b84436c594a60a3704dbbe5",
+      "leaf": "0x520742610573f53fcf5306e7b7e1db3047dd00810a37ed7dd61cba73c696aeb8",
       "proof": [
-        "0x49da8c96bcc015aa40c6d8865ddc980bc1f2efe7bb9d3ec6f359114399b86bbd",
-        "0x0f28bbdffbdd8a1232bc00e5ce0cc554bf4ae0029f7f1389079746125ff77d4b"
+        "0xa470d56d5ba6144c80a829de1bb7a75a783a0435b2c58791b0f0575158e274f2",
+        "0xe76a2b7cbb7a34dfc6fb3ca89bb7542cb48892136d4e71c57eb2f34005a2d4c6"
       ],
       "locallyVerified": true
     }
   ],
-  "merkleRoot": "0xccf0e56dfea327dc1988ed5694fbabe2cba5101e979fe1d220f49ae1c94f1fa4",
+  "merkleRoot": "0x064a169c8c5b312ebf18e12927cf0e73c4e9dd5ec4eae2274df8a810e2fc1fcc",
   "tests": {
     "allValidProofsPass": true,
     "changedAmountRejected": true,
